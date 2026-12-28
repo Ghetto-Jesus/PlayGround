@@ -17,13 +17,18 @@
     <a class="brand" href="#" aria-label="Frosthold home"><span class="brand-mark">ᚠ</span><span>FROST<span class="brand-dim">HOLD</span></span></a>
     <div class="season"><span class="season-dot"></span> THE LONG WINTER <span class="season-sep">/</span> CHAPTER I</div>
     <div class="player-progress" id="playerProgress"><span class="player-level">LEVEL <b id="playerLevel">1</b></span><div class="player-xp-track"><div class="player-xp-fill" id="playerXpFill"></div></div><span class="player-xp-label" id="playerXpLabel">0 / 100 XP</span></div>
-    <div class="top-actions"><span class="sound-label">SOUND</span><button class="icon-button" id="soundBtn" aria-label="Toggle sound">♫</button><button class="pause-btn" id="pauseBtn"><span class="pause-symbol">Ⅱ</span> PAUSE</button></div>
+    <div class="top-actions"><span class="compact-resources"><span class="compact-gold">ᛟ <b id="topGoldValue">180</b></span><span class="compact-lives">♥ <b id="topLivesValue">20</b></span></span><span class="sound-label">SOUND</span><button class="icon-button" id="soundBtn" aria-label="Toggle sound">♫</button><button class="pause-btn" id="pauseBtn"><span class="pause-symbol">Ⅱ</span> PAUSE</button></div>
   </header>
   <main class="game-layout">
     <section class="battle-column">
       <div class="mission-row">
         <div><div class="eyebrow">HOLD THE NORTH GATE</div><h1 id="missionTitle">The Dead March</h1></div>
-        <div class="mission-selectors"><label>MAP <select id="mapSelect"><option value="pass">Skaldheim Pass</option><option value="fjord">Iron Fjord</option><option value="hollow">Bone Hollow</option></select></label><label>THREAT <select id="difficultySelect"><option value="normal">Normal</option><option value="hard">Hard</option><option value="nightmare">Nightmare</option></select></label></div>
+        <div class="battle-controls" aria-label="Battle controls">
+          <button class="battle-menu-btn" data-menu="defenses" aria-controls="commandDrawer"><span>ᛉ</span><b>DEFENSES</b></button>
+          <button class="battle-menu-btn" data-menu="powers" aria-controls="commandDrawer"><span>❄</span><b>POWERS</b></button>
+          <button class="battle-menu-btn" data-menu="campaign" aria-controls="commandDrawer"><span>⌖</span><b>CAMPAIGN</b></button>
+          <button class="battle-menu-btn" data-menu="status" aria-controls="commandDrawer"><span>Ⅲ</span><b>STATUS</b></button>
+        </div>
       </div>
       <div class="field-frame">
         <div class="field-topline"><div class="region"><span class="pin">⌖</span> SKALDHEIM PASS <span class="region-divider">•</span> FROSTFALL, DAY 03</div><div class="weather"><span>❄</span> −18° <i></i> WHITEOUT</div></div>
@@ -37,12 +42,19 @@
       </div>
       <div class="battle-footer"><span><b>FIELD REPORT</b><span id="reportText"> The gate is quiet... for now.</span></span><span class="footer-key"><kbd>SPACE</kbd> START WAVE <span class="key-divider">·</span> <kbd>ESC</kbd> CANCEL</span></div>
     </section>
-    <aside class="command-panel">
+    <aside class="command-panel" id="commandDrawer" aria-label="Battle command menu">
+      <div class="drawer-head"><div><span class="drawer-kicker">FROSTHOLD</span><h2 id="drawerTitle">Defenses</h2></div><button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button></div>
+      <nav class="drawer-tabs" aria-label="Command sections">
+        <button data-menu="defenses" class="active">DEFENSES</button><button data-menu="powers">POWERS</button><button data-menu="campaign">CAMPAIGN</button><button data-menu="status">STATUS</button>
+      </nav>
+      <div class="drawer-section status-section" data-section="status">
       <div class="status-card">
         <div class="card-heading"><span>DEFENSE STATUS</span><span class="live-indicator">LIVE</span></div>
         <div class="resource-row"><div class="resource"><span class="resource-icon gold-icon">ᛟ</span><div><strong id="goldValue">180</strong><small>HONOR</small></div></div><div class="resource"><span class="resource-icon heart-icon">♥</span><div><strong id="livesValue">20</strong><small>VILLAGERS</small></div></div></div>
         <div class="wave-progress"><div class="wave-label"><span>WAVE <b id="waveValue">0</b><span class="wave-of"> / <span id="waveTotal">12</span></span></span><span id="enemyCount">GATE SECURE</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
       </div>
+      </div>
+      <div class="drawer-section defenses-section active" data-section="defenses">
       <div class="build-section">
         <div class="section-title"><span>BUILD DEFENSES</span><span class="section-count">01 — 05</span></div>
         <button class="build-card selected" data-tower="axe"><span class="tower-lock">OPEN</span><span class="tower-art axe-art"><span>ᛉ</span></span><span class="build-copy"><b>AXE THROWER</b><small>Reliable. Hits one target.</small><span class="tower-stats">DMG <b>18</b> <i>·</i> RANGE <b>150</b></span></span><span class="build-cost"><span>ᛟ</span> 60</span></button>
@@ -52,18 +64,25 @@
         <button class="build-card locked" data-tower="rapid"><span class="tower-lock">LVL 9</span><span class="tower-art rapid-art"><span>⌁</span></span><span class="build-copy"><b>RAPID SKIRMISHER</b><small>Very fast. Low damage.</small><span class="tower-stats">DMG <b>6</b> <i>·</i> RANGE <b>145</b></span></span><span class="build-cost"><span>ᛟ</span> 85</span></button>
         <div class="build-footnote">SELECT A UNIT, THEN PLACE IT ON THE FIELD</div>
       </div>
-      <div class="command-divider"></div>
+      <div class="selected-panel" id="selectedPanel"><div class="selected-placeholder"><span class="plus-cross">＋</span><span><b>NO DEFENSE SELECTED</b><small>Place or select a unit to upgrade</small></span></div></div>
+      </div>
+      <div class="drawer-section powers-section" data-section="powers">
       <div class="skills-header"><span>WAR POWERS</span><span class="skills-note">RECHARGES EACH WAVE</span></div>
       <div class="skills-row">
         <button class="skill-card" id="frostSkill"><span class="skill-art frost-art">❄</span><span class="skill-info"><b>FROST NOVA</b><small>Freeze all enemies</small></span><span class="skill-key">Q</span><span class="cooldown-mask"></span></button>
         <button class="skill-card" id="rageSkill"><span class="skill-art rage-art">ᚱ</span><span class="skill-info"><b>VALKYRIE</b><small>Deal 60 damage</small></span><span class="skill-key">W</span><span class="cooldown-mask"></span></button>
         <button class="skill-card" id="shieldSkill"><span class="skill-art shield-art">盾</span><span class="skill-info"><b>SHIELD WALL</b><small>Place on the road · 260 HP</small></span><span class="skill-key">E</span><span class="cooldown-mask"></span></button>
       </div>
-      <div class="selected-panel" id="selectedPanel"><div class="selected-placeholder"><span class="plus-cross">＋</span><span><b>NO DEFENSE SELECTED</b><small>Place or select a unit to upgrade</small></span></div></div>
+      </div>
+      <div class="drawer-section campaign-section" data-section="campaign">
+        <div class="section-title"><span>CAMPAIGN</span><span class="section-count">3 MAPS</span></div>
+        <div class="drawer-selectors"><label>MAP<select id="mapSelect"><option value="pass">Skaldheim Pass</option><option value="fjord">Iron Fjord</option><option value="hollow">Bone Hollow</option></select></label><label>THREAT<select id="difficultySelect"><option value="normal">Normal</option><option value="hard">Hard</option><option value="nightmare">Nightmare</option></select></label></div>
+      </div>
       <button class="start-wave" id="startWave"><span class="play-triangle">▶</span><span><b>BEGIN WAVE</b><small>LET THE HUNT BEGIN</small></span><span class="start-arrow">→</span></button>
       <div class="panel-bottom"><span>SKALDHEIM MILITIA</span><span>BUILD <b>0.8.4</b></span></div>
     </aside>
   </main>
+  <button class="drawer-backdrop" id="drawerBackdrop" aria-label="Close command menu"></button>
   <div class="modal-backdrop" id="endModal"><div class="end-card"><div class="end-emblem" id="endEmblem">ᛉ</div><div class="eyebrow" id="endEyebrow">THE NORTH REMEMBERS</div><h2 id="endTitle">VICTORY</h2><p id="endCopy">The gate still stands.</p><button id="restartBtn">FIGHT AGAIN <span>↗</span></button></div></div>
 </div>
 <script src="game.js"></script>
