@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111c1b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23192320' stroke='%23dfb763'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-size='22' fill='%23dfb763'%3E%E1%9A%A0%3C/text%3E%3C/svg%3E">
+<title>Frosthold — Last Stand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Frosthold home"><span class="brand-mark">ᚠ</span><span>FROST<span class="brand-dim">HOLD</span></span></a>
+    <div class="season"><span class="season-dot"></span> THE LONG WINTER <span class="season-sep">/</span> CHAPTER I</div>
+    <div class="top-actions"><span class="sound-label">SOUND</span><button class="icon-button" id="soundBtn" aria-label="Toggle sound">♫</button><button class="pause-btn" id="pauseBtn"><span class="pause-symbol">Ⅱ</span> PAUSE</button></div>
+  </header>
+  <main class="game-layout">
+    <section class="battle-column">
+      <div class="mission-row">
+        <div><div class="eyebrow">HOLD THE NORTH GATE</div><h1>The Dead March</h1></div>
+        <div class="mission-tag"><span class="tag-icon">✦</span> SURVIVE THE RAID</div>
+      </div>
+      <div class="field-frame">
+        <div class="field-topline"><div class="region"><span class="pin">⌖</span> SKALDHEIM PASS <span class="region-divider">•</span> FROSTFALL, DAY 03</div><div class="weather"><span>❄</span> −18° <i></i> WHITEOUT</div></div>
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="1000" height="620" aria-label="Top-down tower defense battlefield"></canvas>
+          <div class="field-toast" id="fieldToast"></div>
+          <div class="placement-hint" id="placementHint">CHOOSE A CLEAR PATCH OF GROUND <button id="cancelPlacement">ESC TO CANCEL</button></div>
+          <div class="wave-banner" id="waveBanner"></div>
+        </div>
+        <div class="field-legend"><span><i class="legend-dot enemy-dot"></i> UNDEAD ROUTE</span><span><i class="legend-dot ally-dot"></i> YOUR DEFENSES</span><span class="map-coords">64° 08′ N &nbsp; 11° 42′ E</span></div>
+      </div>
+      <div class="battle-footer"><span><b>FIELD REPORT</b><span id="reportText"> The gate is quiet... for now.</span></span><span class="footer-key"><kbd>SPACE</kbd> START WAVE <span class="key-divider">·</span> <kbd>ESC</kbd> CANCEL</span></div>
+    </section>
+    <aside class="command-panel">
+      <div class="status-card">
+        <div class="card-heading"><span>DEFENSE STATUS</span><span class="live-indicator">LIVE</span></div>
+        <div class="resource-row"><div class="resource"><span class="resource-icon gold-icon">ᛟ</span><div><strong id="goldValue">180</strong><small>HONOR</small></div></div><div class="resource"><span class="resource-icon heart-icon">♥</span><div><strong id="livesValue">20</strong><small>VILLAGERS</small></div></div></div>
+        <div class="wave-progress"><div class="wave-label"><span>WAVE <b id="waveValue">0</b><span class="wave-of"> / 8</span></span><span id="enemyCount">GATE SECURE</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+      </div>
+      <div class="build-section">
+        <div class="section-title"><span>BUILD DEFENSES</span><span class="section-count">01 — 03</span></div>
+        <button class="build-card selected" data-tower="axe"><span class="tower-art axe-art"><span>ᛉ</span></span><span class="build-copy"><b>AXE THROWER</b><small>Reliable. Hits one target.</small><span class="tower-stats">DMG <b>18</b> <i>·</i> RANGE <b>150</b></span></span><span class="build-cost"><span>ᛟ</span> 60</span></button>
+        <button class="build-card" data-tower="archer"><span class="tower-art archer-art"><span>➶</span></span><span class="build-copy"><b>FROST ARCHER</b><small>Slows enemies on hit.</small><span class="tower-stats">DMG <b>11</b> <i>·</i> RANGE <b>190</b></span></span><span class="build-cost"><span>ᛟ</span> 80</span></button>
+        <button class="build-card" data-tower="berserker"><span class="tower-art berserk-art"><span>ᛒ</span></span><span class="build-copy"><b>BERSERKER</b><small>Devastating close range.</small><span class="tower-stats">DMG <b>38</b> <i>·</i> RANGE <b>105</b></span></span><span class="build-cost"><span>ᛟ</span> 100</span></button>
+        <div class="build-footnote">SELECT A UNIT, THEN PLACE IT ON THE FIELD</div>
+      </div>
+      <div class="command-divider"></div>
+      <div class="skills-header"><span>WAR POWERS</span><span class="skills-note">RECHARGES EACH WAVE</span></div>
+      <div class="skills-row">
+        <button class="skill-card" id="frostSkill"><span class="skill-art frost-art">❄</span><span class="skill-info"><b>FROST NOVA</b><small>Freeze all enemies</small></span><span class="skill-key">Q</span><span class="cooldown-mask"></span></button>
+        <button class="skill-card" id="rageSkill"><span class="skill-art rage-art">ᚱ</span><span class="skill-info"><b>VALKYRIE</b><small>Deal 60 damage</small></span><span class="skill-key">W</span><span class="cooldown-mask"></span></button>
+      </div>
+      <div class="selected-panel" id="selectedPanel"><div class="selected-placeholder"><span class="plus-cross">＋</span><span><b>NO DEFENSE SELECTED</b><small>Place or select a unit to upgrade</small></span></div></div>
+      <button class="start-wave" id="startWave"><span class="play-triangle">▶</span><span><b>BEGIN WAVE</b><small>LET THE HUNT BEGIN</small></span><span class="start-arrow">→</span></button>
+      <div class="panel-bottom"><span>SKALDHEIM MILITIA</span><span>BUILD <b>0.8.4</b></span></div>
+    </aside>
+  </main>
+  <div class="modal-backdrop" id="endModal"><div class="end-card"><div class="end-emblem" id="endEmblem">ᛉ</div><div class="eyebrow" id="endEyebrow">THE NORTH REMEMBERS</div><h2 id="endTitle">VICTORY</h2><p id="endCopy">The gate still stands.</p><button id="restartBtn">FIGHT AGAIN <span>↗</span></button></div></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
