@@ -82,11 +82,24 @@
     // wind-packed drifts around exposed terrain
     ctx.save();for(let i=0;i<30;i++){const x=(i*331+73)%W,y=(i*227+89)%H;if(distanceToPath(x,y)>70){const w=9+(i%7)*3;ctx.fillStyle='#dbe1d08a';ctx.beginPath();ctx.moveTo(x-w,y+2);ctx.quadraticCurveTo(x-w*.3,y-w*.28,x+w,y+1);ctx.quadraticCurveTo(x,y+w*.28,x-w,y+2);ctx.fill();ctx.fillStyle='#f1f3df55';ctx.beginPath();ctx.ellipse(x-w*.2,y-w*.12,w*.48,2.2,-.12,0,Math.PI*2);ctx.fill();}}ctx.restore();
     for(const f of foliage)drawTree(f);
+    drawRiver();
     // settlement timber gate
     ctx.save();ctx.fillStyle='#15231d78';ctx.beginPath();ctx.ellipse(932,298,70,16,.12,0,Math.PI*2);ctx.fill();ctx.restore();
     drawGate();
     // route entry marker
     ctx.fillStyle='#d9c17b';ctx.globalAlpha=.7;ctx.beginPath();ctx.arc(22,100,4+Math.sin(time*3)*1.5,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+  }
+  function drawRiver(){
+    ctx.save();
+    // Visual-only river along the lower edge; route and placement coordinates remain unchanged.
+    const surface=ctx.createLinearGradient(0,520,W,620);
+    surface.addColorStop(0,'#8fb2ad');surface.addColorStop(.24,'#547b7a');surface.addColorStop(.55,'#73999a');surface.addColorStop(.78,'#456c70');surface.addColorStop(1,'#86aaa6');
+    ctx.beginPath();ctx.moveTo(-20,566);ctx.bezierCurveTo(130,528,280,610,430,570);ctx.bezierCurveTo(610,522,760,612,1020,548);ctx.lineTo(1020,640);ctx.lineTo(-20,640);ctx.closePath();ctx.fillStyle=surface;ctx.fill();
+    ctx.strokeStyle='#c8d6cd';ctx.lineWidth=18;ctx.beginPath();ctx.moveTo(-20,554);ctx.bezierCurveTo(130,516,280,598,430,558);ctx.bezierCurveTo(610,510,760,600,1020,536);ctx.stroke();ctx.strokeStyle='#eef1d9';ctx.globalAlpha=.65;ctx.lineWidth=5;ctx.stroke();ctx.globalAlpha=1;
+    ctx.strokeStyle='#3f6869';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-20,584);ctx.bezierCurveTo(140,548,270,624,430,590);ctx.bezierCurveTo(610,548,760,626,1020,568);ctx.stroke();
+    for(let i=0;i<34;i++){const x=(i*73+41)%W,base=557+(i%5)*11,drift=(time*(7+(i%3)*2)+i*23)%W,cx=(x+drift*.18)%W;ctx.strokeStyle=i%3?'#dce6d999':'#eff1d066';ctx.lineWidth=i%4===0?2:1;ctx.beginPath();ctx.moveTo(cx-18,base+Math.sin(cx*.018)*5);ctx.quadraticCurveTo(cx-4,base-3+Math.sin(time+i)*2,cx+16,base+2);ctx.stroke();}
+    ctx.strokeStyle='#9db1a4';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-10,618);ctx.bezierCurveTo(180,595,320,640,510,610);ctx.bezierCurveTo(680,586,820,638,1010,592);ctx.stroke();
+    ctx.restore();
   }
   function drawTree(f){const {x,y,r,type}=f;
     ctx.fillStyle='#18251f70';ctx.beginPath();ctx.ellipse(x+r*.32,y+r*.75,r*1.22,r*.46,.25,0,Math.PI*2);ctx.fill();
