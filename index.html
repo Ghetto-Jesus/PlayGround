@@ -16,6 +16,7 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="Frosthold home"><span class="brand-mark">ᚠ</span><span>FROST<span class="brand-dim">HOLD</span></span></a>
     <div class="season"><span class="season-dot"></span> THE LONG WINTER <span class="season-sep">/</span> CHAPTER I</div>
+    <div class="player-progress" id="playerProgress"><span class="player-level">LEVEL <b id="playerLevel">1</b></span><div class="player-xp-track"><div class="player-xp-fill" id="playerXpFill"></div></div><span class="player-xp-label" id="playerXpLabel">0 / 100 XP</span></div>
     <div class="top-actions"><span class="sound-label">SOUND</span><button class="icon-button" id="soundBtn" aria-label="Toggle sound">♫</button><button class="pause-btn" id="pauseBtn"><span class="pause-symbol">Ⅱ</span> PAUSE</button></div>
   </header>
   <main class="game-layout">
@@ -44,9 +45,9 @@
       </div>
       <div class="build-section">
         <div class="section-title"><span>BUILD DEFENSES</span><span class="section-count">01 — 03</span></div>
-        <button class="build-card selected" data-tower="axe"><span class="tower-art axe-art"><span>ᛉ</span></span><span class="build-copy"><b>AXE THROWER</b><small>Reliable. Hits one target.</small><span class="tower-stats">DMG <b>18</b> <i>·</i> RANGE <b>150</b></span></span><span class="build-cost"><span>ᛟ</span> 60</span></button>
-        <button class="build-card" data-tower="archer"><span class="tower-art archer-art"><span>➶</span></span><span class="build-copy"><b>FROST ARCHER</b><small>Slows enemies on hit.</small><span class="tower-stats">DMG <b>11</b> <i>·</i> RANGE <b>190</b></span></span><span class="build-cost"><span>ᛟ</span> 80</span></button>
-        <button class="build-card" data-tower="berserker"><span class="tower-art berserk-art"><span>ᛒ</span></span><span class="build-copy"><b>BERSERKER</b><small>Devastating close range.</small><span class="tower-stats">DMG <b>38</b> <i>·</i> RANGE <b>105</b></span></span><span class="build-cost"><span>ᛟ</span> 100</span></button>
+        <button class="build-card selected" data-tower="axe"><span class="tower-lock">OPEN</span><span class="tower-art axe-art"><span>ᛉ</span></span><span class="build-copy"><b>AXE THROWER</b><small>Reliable. Hits one target.</small><span class="tower-stats">DMG <b>18</b> <i>·</i> RANGE <b>150</b></span></span><span class="build-cost"><span>ᛟ</span> 60</span></button>
+        <button class="build-card locked" data-tower="archer"><span class="tower-lock">LVL 3</span><span class="tower-art archer-art"><span>➶</span></span><span class="build-copy"><b>FROST ARCHER</b><small>Slows enemies on hit.</small><span class="tower-stats">DMG <b>11</b> <i>·</i> RANGE <b>190</b></span></span><span class="build-cost"><span>ᛟ</span> 80</span></button>
+        <button class="build-card locked" data-tower="berserker"><span class="tower-lock">LVL 5</span><span class="tower-art berserk-art"><span>ᛒ</span></span><span class="build-copy"><b>BERSERKER</b><small>Devastating close range.</small><span class="tower-stats">DMG <b>38</b> <i>·</i> RANGE <b>105</b></span></span><span class="build-cost"><span>ᛟ</span> 100</span></button>
         <div class="build-footnote">SELECT A UNIT, THEN PLACE IT ON THE FIELD</div>
       </div>
       <div class="command-divider"></div>
