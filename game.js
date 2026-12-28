@@ -50,6 +50,7 @@
   document.querySelectorAll('.build-card').forEach(b=>b.addEventListener('click',()=>selectBuild(b.dataset.tower)));$('mapSelect').addEventListener('change',setCampaignProfile);$('difficultySelect').addEventListener('change',setCampaignProfile);
   $('cancelPlacement').onclick=cancelPlacement;ui.start.onclick=startWave;$('frostSkill').onclick=()=>useSkill('frost');$('rageSkill').onclick=()=>useSkill('rage');$('shieldSkill').onclick=()=>useSkill('shield');
   $('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').innerHTML=paused?'<span class="pause-symbol">▶</span> RESUME':'<span class="pause-symbol">Ⅱ</span> PAUSE';canvas.parentElement.classList.toggle('paused',paused);};
+  $('speedBtn').onclick=()=>{speed=speed===1?2:1;const fast=speed===2;$('speedBtn').innerHTML=`<span class="speed-symbol">×${speed}</span> SPEED`;$('speedBtn').classList.toggle('active',fast);$('speedBtn').setAttribute('aria-pressed',String(fast));$('speedBtn').setAttribute('aria-label',fast?'Set game speed to times 1':'Set game speed to times 2');showToast(fast?'GAME SPEED ×2':'GAME SPEED ×1');};
   $('restartBtn').onclick=()=>location.reload();$('soundBtn').onclick=()=>{showToast('THE NORTH IS QUIET');};
   const drawer=$('commandDrawer'),drawerBackdrop=$('drawerBackdrop'),drawerTitle=$('drawerTitle');
   const drawerNames={defenses:'Defenses',powers:'War Powers',campaign:'Campaign',status:'Defense Status'};
