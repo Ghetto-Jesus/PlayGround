@@ -65,14 +65,17 @@
       if(spawning===0&&enemies.length===0){waveActive=false;completed=currentWave;gold+=Math.round((35+currentWave*5)*difficultyProfiles[selectedDifficulty].reward);grantPlayerXp(18+currentWave*4);report(`Raid repelled. +${Math.round((35+currentWave*5)*difficultyProfiles[selectedDifficulty].reward)} honor. Prepare for the next.`);if(completed>=difficultyProfiles[selectedDifficulty].waves){updateUI();finish(true);return;}showBanner(`WAVE ${String(completed).padStart(2,'0')} CLEARED`);}
     }for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.gravity||80)*dt;p.life-=dt;if(p.life<=0)particles.splice(i,1);}uiTimer-=dt;if(uiTimer<=0){updateUI();uiTimer=.2;}}
   function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
-  function drawGround(){ctx.fillStyle='#687766';ctx.fillRect(0,0,W,H);ctx.fillStyle='#6e7c68';ctx.fillRect(0,0,W,H);
-    // softly mottled frozen earth
-    for(let i=0;i<110;i++){const x=(i*173+31)%W,y=(i*239+17)%H;ctx.fillStyle=i%3===0?'#9aa28b12':i%3===1?'#293c3210':'#d8d4b40b';ctx.beginPath();ctx.ellipse(x,y,18+(i%7)*4,7+(i%5)*3,(i%8)*.4,0,Math.PI*2);ctx.fill();}
-    // outer darkened border
-    const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#26362a20');g.addColorStop(.5,'#ffffff00');g.addColorStop(1,'#17251d30');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    // rough trail edge shadows and snowed path
-    ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#374537';ctx.lineWidth=78;ctx.stroke();ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#9d9b7b';ctx.lineWidth=69;ctx.stroke();ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#b6b197';ctx.lineWidth=58;ctx.stroke();
-    ctx.save();ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#d0c9a5';ctx.lineWidth=2;ctx.setLineDash([2,17]);ctx.stroke();ctx.restore();
+  function drawGround(){
+    const ground=ctx.createLinearGradient(0,0,W,H);ground.addColorStop(0,'#7f927b');ground.addColorStop(.42,'#697b69');ground.addColorStop(1,'#526657');ctx.fillStyle=ground;ctx.fillRect(0,0,W,H);
+    // painterly frozen-earth texture
+    for(let i=0;i<150;i++){const x=(i*173+31)%W,y=(i*239+17)%H;ctx.fillStyle=i%4===0?'#d9dfbe18':i%4===1?'#263e3218':i%4===2?'#aeb98c12':'#e4dcb309';ctx.beginPath();ctx.ellipse(x,y,12+(i%9)*3,5+(i%5)*2,(i%11)*.37,0,Math.PI*2);ctx.fill();}
+    // soft regional shadow and cold fog wash
+    const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1d302020');g.addColorStop(.42,'#ffffff00');g.addColorStop(.78,'#17271f18');g.addColorStop(1,'#10201942');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // raised road embankment, packed earth, and frost
+    ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#26372e';ctx.lineWidth=82;ctx.stroke();ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#465244';ctx.lineWidth=74;ctx.stroke();ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#858974';ctx.lineWidth=68;ctx.stroke();ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#a9a98d';ctx.lineWidth=59;ctx.stroke();ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#c1bea0';ctx.lineWidth=2;ctx.setLineDash([3,16]);ctx.stroke();ctx.setLineDash([]);
+    // ruts and scattered gravel give the route real depth
+    ctx.save();ctx.globalAlpha=.26;ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#46503e';ctx.lineWidth=3;ctx.setLineDash([13,18]);ctx.stroke();ctx.restore();
+    for(let i=0;i<42;i++){const d=(i*137)%Math.max(1,routeLength),[x,y]=positionAt(d);ctx.save();ctx.translate(x,y);ctx.rotate((i*1.7)%Math.PI);ctx.fillStyle=i%3?'#5f624f':'#d1ccb0';ctx.globalAlpha=.48;ctx.fillRect(-4+(i%4)*2,-1+(i%3)*1,5+(i%5),2);ctx.restore();}
     for(const p of props){ctx.fillStyle=p.type>.5?'#38463b':'#c1c3a6';ctx.globalAlpha=.35+p.type*.25;ctx.beginPath();ctx.ellipse(p.x,p.y,p.r*1.2,p.r*.65,p.r*.13,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
     for(const f of foliage)drawTree(f);
     // settlement timber gate
