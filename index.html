@@ -21,8 +21,8 @@
   <main class="game-layout">
     <section class="battle-column">
       <div class="mission-row">
-        <div><div class="eyebrow">HOLD THE NORTH GATE</div><h1>The Dead March</h1></div>
-        <div class="mission-tag"><span class="tag-icon">✦</span> SURVIVE THE RAID</div>
+        <div><div class="eyebrow">HOLD THE NORTH GATE</div><h1 id="missionTitle">The Dead March</h1></div>
+        <div class="mission-selectors"><label>MAP <select id="mapSelect"><option value="pass">Skaldheim Pass</option><option value="fjord">Iron Fjord</option><option value="hollow">Bone Hollow</option></select></label><label>THREAT <select id="difficultySelect"><option value="normal">Normal</option><option value="hard">Hard</option><option value="nightmare">Nightmare</option></select></label></div>
       </div>
       <div class="field-frame">
         <div class="field-topline"><div class="region"><span class="pin">⌖</span> SKALDHEIM PASS <span class="region-divider">•</span> FROSTFALL, DAY 03</div><div class="weather"><span>❄</span> −18° <i></i> WHITEOUT</div></div>
@@ -40,7 +40,7 @@
       <div class="status-card">
         <div class="card-heading"><span>DEFENSE STATUS</span><span class="live-indicator">LIVE</span></div>
         <div class="resource-row"><div class="resource"><span class="resource-icon gold-icon">ᛟ</span><div><strong id="goldValue">180</strong><small>HONOR</small></div></div><div class="resource"><span class="resource-icon heart-icon">♥</span><div><strong id="livesValue">20</strong><small>VILLAGERS</small></div></div></div>
-        <div class="wave-progress"><div class="wave-label"><span>WAVE <b id="waveValue">0</b><span class="wave-of"> / 8</span></span><span id="enemyCount">GATE SECURE</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+        <div class="wave-progress"><div class="wave-label"><span>WAVE <b id="waveValue">0</b><span class="wave-of"> / <span id="waveTotal">12</span></span></span><span id="enemyCount">GATE SECURE</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
       </div>
       <div class="build-section">
         <div class="section-title"><span>BUILD DEFENSES</span><span class="section-count">01 — 03</span></div>
