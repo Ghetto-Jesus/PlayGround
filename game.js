@@ -71,20 +71,36 @@
   function drawGround(){
     const colors=mapProfiles[selectedMap].ground;
     const ground=ctx.createLinearGradient(0,0,W,H);ground.addColorStop(0,colors[0]);ground.addColorStop(.42,colors[1]);ground.addColorStop(.72,colors[2]);ground.addColorStop(1,colors[3]);ctx.fillStyle=ground;ctx.fillRect(0,0,W,H);
+    // Paint the coastline, frozen river, or ash basin behind the playable road.
+    drawRiver();
     // painterly frozen-earth texture
     for(let i=0;i<150;i++){const x=(i*173+31)%W,y=(i*239+17)%H;ctx.fillStyle=i%4===0?'#d9dfbe18':i%4===1?'#263e3218':i%4===2?'#aeb98c12':'#e4dcb309';ctx.beginPath();ctx.ellipse(x,y,12+(i%9)*3,5+(i%5)*2,(i%11)*.37,0,Math.PI*2);ctx.fill();}
     // soft regional shadow and cold fog wash
     const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1d302020');g.addColorStop(.42,'#ffffff00');g.addColorStop(.78,'#17271f18');g.addColorStop(1,'#10201942');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    // raised road embankment, packed earth, and frost
-    ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#1d2b2575';ctx.lineWidth=86;ctx.stroke();ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#26372e';ctx.lineWidth=82;ctx.translate(0,3);ctx.stroke();ctx.translate(0,-3);ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#465244';ctx.lineWidth=74;ctx.stroke();ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#858974';ctx.lineWidth=68;ctx.stroke();ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#a9a98d';ctx.lineWidth=59;ctx.stroke();ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#d0ceb5';ctx.lineWidth=2;ctx.setLineDash([4,18]);ctx.stroke();ctx.setLineDash([]);
+    // Regional road surfaces keep the route readable while matching each landscape.
+    const road=selectedMap==='fjord'?['#20343675','#263d3f','#496465','#718985','#a2b3a5','#d8e0d1']:
+      selectedMap==='hollow'?['#423a2c75','#574b38','#76684d','#97805d','#b49a6d','#ded0a6']:
+      ['#1d2b2575','#26372e','#465b55','#718b83','#b3c4b5','#edf1df'];
+    const roadPath=()=>{ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));};
+    ctx.lineCap='round';ctx.lineJoin='round';roadPath();ctx.strokeStyle=road[0];ctx.lineWidth=86;ctx.stroke();
+    ctx.save();ctx.translate(0,3);roadPath();ctx.strokeStyle=road[1];ctx.lineWidth=82;ctx.stroke();ctx.restore();
+    roadPath();ctx.strokeStyle=road[2];ctx.lineWidth=74;ctx.stroke();roadPath();ctx.strokeStyle=road[3];ctx.lineWidth=68;ctx.stroke();
+    roadPath();ctx.strokeStyle=road[4];ctx.lineWidth=59;ctx.stroke();roadPath();ctx.strokeStyle=road[5];ctx.lineWidth=2;ctx.setLineDash([4,18]);ctx.stroke();ctx.setLineDash([]);
+    // Fjord causeway planks and hollow bone chips are purely decorative.
+    if(selectedMap==='fjord'){
+      ctx.save();ctx.strokeStyle='#c1d0c555';ctx.lineWidth=2;
+      for(let d=24;d<routeLength;d+=52){const [x,y]=positionAt(d),angle=nearestRouteSegment(x,y).angle;ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.beginPath();ctx.moveTo(-25,0);ctx.lineTo(25,0);ctx.stroke();ctx.restore();}
+      ctx.restore();
+    }else if(selectedMap==='hollow'){
+      ctx.save();ctx.strokeStyle='#594a36aa';ctx.lineWidth=1.5;ctx.setLineDash([8,15]);roadPath();ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    }
     // ruts and scattered gravel give the route real depth
-    ctx.save();ctx.globalAlpha=.26;ctx.beginPath();route.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#46503e';ctx.lineWidth=3;ctx.setLineDash([13,18]);ctx.stroke();ctx.restore();
-    for(let i=0;i<42;i++){const d=(i*137)%Math.max(1,routeLength),[x,y]=positionAt(d);ctx.save();ctx.translate(x,y);ctx.rotate((i*1.7)%Math.PI);ctx.fillStyle=i%3?'#5f624f':'#d1ccb0';ctx.globalAlpha=.48;ctx.fillRect(-4+(i%4)*2,-1+(i%3)*1,5+(i%5),2);ctx.restore();}
+    ctx.save();ctx.globalAlpha=.26;roadPath();ctx.strokeStyle=selectedMap==='fjord'?'#d1ddd055':selectedMap==='hollow'?'#584b38aa':'#46503e';ctx.lineWidth=3;ctx.setLineDash([13,18]);ctx.stroke();ctx.restore();
+    for(let i=0;i<42;i++){const d=(i*137)%Math.max(1,routeLength),[x,y]=positionAt(d);ctx.save();ctx.translate(x,y);ctx.rotate((i*1.7)%Math.PI);ctx.fillStyle=selectedMap==='fjord'?(i%3?'#506b6a':'#c6d1c5'):selectedMap==='hollow'?(i%3?'#65543c':'#d0b482'):(i%3?'#5f624f':'#d1ccb0');ctx.globalAlpha=.48;ctx.fillRect(-4+(i%4)*2,-1+(i%3)*1,5+(i%5),2);ctx.restore();}
     for(const p of props){ctx.fillStyle=p.type>.5?'#38463b':'#c1c3a6';ctx.globalAlpha=.35+p.type*.25;ctx.beginPath();ctx.ellipse(p.x,p.y,p.r*1.2,p.r*.65,p.r*.13,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
     // Region-specific ground details stay clear of the battlefield route.
     ctx.save();for(let i=0;i<30;i++){const x=(i*331+73)%W,y=(i*227+89)%H;if(distanceToPath(x,y)>70){const w=9+(i%7)*3;if(selectedMap==='pass'){ctx.fillStyle='#dbe1d08a';ctx.beginPath();ctx.moveTo(x-w,y+2);ctx.quadraticCurveTo(x-w*.3,y-w*.28,x+w,y+1);ctx.quadraticCurveTo(x,y+w*.28,x-w,y+2);ctx.fill();ctx.fillStyle='#f1f3df55';ctx.beginPath();ctx.ellipse(x-w*.2,y-w*.12,w*.48,2.2,-.12,0,Math.PI*2);ctx.fill();}else if(selectedMap==='fjord'){ctx.strokeStyle=i%2?'#b8c5a044':'#394f4c55';ctx.lineWidth=1+(i%3);ctx.beginPath();ctx.moveTo(x-w,y);ctx.quadraticCurveTo(x,y+(i%2?3:-3),x+w,y+1);ctx.stroke();}else{ctx.fillStyle=i%2?'#51483855':'#c3a77a33';ctx.beginPath();ctx.ellipse(x,y,w,2+(i%4),i*.4,0,Math.PI*2);ctx.fill();}}}ctx.restore();
     for(const f of foliage)drawTree(f);
-    drawRiver();
     // Settlement shadow follows the selected campaign gate.
     const gate=mapProfiles[selectedMap].gate;ctx.save();ctx.fillStyle='#15231d78';ctx.beginPath();ctx.ellipse(gate[0]+18,gate[1]+66,70,16,.12,0,Math.PI*2);ctx.fill();ctx.restore();
     drawGate();
@@ -110,6 +126,7 @@
   }
   function drawRiver(){
     ctx.save();
+    if(selectedMap!=='pass'){ctx.restore();return;}
     if(selectedMap==='fjord'){
       const sea=ctx.createLinearGradient(0,360,W,620);sea.addColorStop(0,'#5f8587');sea.addColorStop(.45,'#456d70');sea.addColorStop(1,'#86a6a2');ctx.fillStyle=sea;ctx.beginPath();ctx.moveTo(-20,360);ctx.bezierCurveTo(170,330,310,390,430,365);ctx.bezierCurveTo(620,330,760,390,1020,350);ctx.lineTo(1020,640);ctx.lineTo(-20,640);ctx.closePath();ctx.fill();
       ctx.strokeStyle='#a9c2bc88';ctx.lineWidth=2;for(let i=0;i<22;i++){const y=380+i*11,x=(i*61+time*(8+i%3))%W;ctx.beginPath();ctx.moveTo(x-24,y+Math.sin(x*.02)*3);ctx.quadraticCurveTo(x,y-3,x+28,y+2);ctx.stroke();}
