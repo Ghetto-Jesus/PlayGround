@@ -86,8 +86,25 @@
     // settlement timber gate
     ctx.save();ctx.fillStyle='#15231d78';ctx.beginPath();ctx.ellipse(932,298,70,16,.12,0,Math.PI*2);ctx.fill();ctx.restore();
     drawGate();
+    drawRuneStones();
     // route entry marker
     ctx.fillStyle='#d9c17b';ctx.globalAlpha=.7;ctx.beginPath();ctx.arc(22,100,4+Math.sin(time*3)*1.5,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+  }
+  function drawRuneStones(){
+    // Scatter a few carved markers only where the current route and trees leave room.
+    const sites=[[80,250],[460,70],[650,80],[80,350],[960,390],[870,80],[640,490],[300,70],[50,180],[900,480],[520,460]];
+    let placed=0;
+    for(let i=0;i<sites.length&&placed<4;i++){
+      const [x,y]=sites[i];
+      if(distanceToPath(x,y)<82||Math.hypot(x-914,y-232)<92||foliage.some(f=>Math.hypot(f.x-x,f.y-y)<f.r+20)||props.some(p=>Math.hypot(p.x-x,p.y-y)<p.r+17))continue;
+      ctx.save();ctx.translate(x,y);ctx.rotate((i%3-1)*.08);
+      ctx.fillStyle='#17251f66';ctx.beginPath();ctx.ellipse(2,12,18,6,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#59675a';ctx.strokeStyle='#303d32';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-12,9);ctx.lineTo(-10,-10);ctx.quadraticCurveTo(-7,-17,1,-16);ctx.quadraticCurveTo(12,-15,13,8);ctx.quadraticCurveTo(2,13,-12,9);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#dbe5d288';ctx.beginPath();ctx.moveTo(-7,-10);ctx.quadraticCurveTo(-2,-15,4,-12);ctx.lineTo(2,-9);ctx.quadraticCurveTo(-3,-11,-7,-7);ctx.fill();
+      ctx.strokeStyle='#d8c783';ctx.globalAlpha=.85;ctx.lineWidth=1.35;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-3,-8);ctx.lineTo(3,5);ctx.moveTo(3,-7);ctx.lineTo(-3,-1);ctx.moveTo(3,-1);ctx.lineTo(-3,5);ctx.stroke();ctx.globalAlpha=1;
+      ctx.fillStyle='#e0d39a';ctx.font='7px DM Mono';ctx.textAlign='center';ctx.fillText(i%2?'ᛉ':'ᚠ',0,2);
+      ctx.restore();placed++;
+    }
   }
   function drawRiver(){
     ctx.save();
@@ -130,6 +147,8 @@
     ctx.fillStyle='#252923';ctx.fillRect(-35,-38,8,23);ctx.fillRect(-35,15,8,23);ctx.fillRect(69,-38,8,23);ctx.fillRect(69,15,8,23);ctx.fillStyle='#a39a72';for(let y=-34;y<=34;y+=17){ctx.beginPath();ctx.arc(-31,y,2.2,0,Math.PI*2);ctx.arc(73,y,2.2,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#313731';ctx.beginPath();ctx.arc(16,-2,8,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#a99964';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(16,-7);ctx.lineTo(16,10);ctx.lineTo(25,10);ctx.stroke();ctx.fillStyle='#c1aa70';ctx.beginPath();ctx.arc(16,-2,2.5,0,Math.PI*2);ctx.fill();
     // carved settlement crest and name plate
     ctx.fillStyle='#1f2b24';ctx.fillRect(-8,-86,32,13);ctx.strokeStyle='#796943';ctx.lineWidth=2;ctx.strokeRect(-8,-86,32,13);ctx.fillStyle='#d9c27e';ctx.font='bold 8px DM Mono';ctx.textAlign='center';ctx.fillText('ᛋ',8,-76);ctx.fillStyle='#6f6042';ctx.fillRect(-31,-67,10,116);ctx.fillRect(63,-67,10,116);ctx.fillStyle='#dec681';ctx.font='10px DM Mono';ctx.fillText('SKALDHEIM',16,91);
+    // A small blood-red standard crowns the gate with a bright rune.
+    ctx.strokeStyle='#c5b274';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(8,-122);ctx.lineTo(8,-88);ctx.stroke();ctx.fillStyle='#7f3d31';ctx.beginPath();ctx.moveTo(9,-120);ctx.quadraticCurveTo(28,-116,34,-119);ctx.lineTo(32,-99);ctx.lineTo(20,-103);ctx.lineTo(9,-97);ctx.closePath();ctx.fill();ctx.strokeStyle='#d7bd77';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#e6d08a';ctx.font='bold 11px DM Mono';ctx.textAlign='center';ctx.fillText('ᛟ',21,-106);
     ctx.restore();}
   function drawTower(t){const info=towerInfo[t.type],range=info.range+(t.level-1)*14;ctx.save();if(t===selected){ctx.beginPath();ctx.arc(t.x,t.y,range,0,Math.PI*2);ctx.fillStyle='#e6d0880b';ctx.fill();ctx.strokeStyle='#e6d08855';ctx.lineWidth=1;ctx.setLineDash([5,6]);ctx.stroke();ctx.setLineDash([]);}ctx.fillStyle='#26342b6b';ctx.beginPath();ctx.ellipse(t.x,t.y+10,18,9,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#414b3c';ctx.beginPath();ctx.arc(t.x,t.y+3,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#756b4c';ctx.beginPath();ctx.arc(t.x,t.y,13,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#c8b373';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(t.x,t.y,10,0,Math.PI*2);ctx.stroke();
     ctx.save();ctx.translate(t.x,t.y-3);ctx.rotate(t.angle);if(t.type==='axe'){ctx.fillStyle='#d8c99e';ctx.fillRect(0,-2,22,4);ctx.fillStyle='#a9b4a4';ctx.beginPath();ctx.moveTo(10,-8);ctx.quadraticCurveTo(25,-3,17,2);ctx.lineTo(10,3);ctx.closePath();ctx.fill();ctx.fillStyle='#443e2e';ctx.fillRect(-7,-5,11,10);ctx.fillStyle='#c48656';ctx.fillRect(-9,-2,4,4);}else if(t.type==='archer'){ctx.strokeStyle='#c5d7be';ctx.lineWidth=2;ctx.beginPath();ctx.arc(2,0,12,-1.1,1.1);ctx.stroke();ctx.strokeStyle='#c59e68';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-2,0);ctx.lineTo(16,0);ctx.stroke();ctx.fillStyle='#cce4d5';ctx.beginPath();ctx.arc(-3,0,5,0,Math.PI*2);ctx.fill();}else if(t.type==='bomb'){ctx.fillStyle='#5d4935';ctx.beginPath();ctx.arc(5,0,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d99a55';ctx.beginPath();ctx.arc(5,-1,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#b47a46';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(10,-6);ctx.quadraticCurveTo(17,-12,21,-6);ctx.stroke();ctx.fillStyle='#f3c268';ctx.beginPath();ctx.arc(21,-6,2,0,Math.PI*2);ctx.fill();}else if(t.type==='rapid'){ctx.fillStyle='#6f7552';ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e0df92';ctx.fillRect(5,-3,16,6);ctx.fillStyle='#b6bb77';ctx.fillRect(18,-5,5,10);ctx.strokeStyle='#d5d69a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-8,-8);ctx.lineTo(-1,-1);ctx.moveTo(-8,8);ctx.lineTo(-1,1);ctx.stroke();}else{ctx.fillStyle='#803f31';ctx.beginPath();ctx.arc(0,0,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e7a27c';ctx.fillRect(1,-3,15,6);ctx.fillStyle='#f1d5a1';ctx.fillRect(14,-6,4,12);}ctx.restore();ctx.fillStyle='#d7c58d';ctx.font='8px DM Mono';ctx.textAlign='center';ctx.fillText(t.level>1?`★${t.level}`:info.symbol,t.x,t.y+5);if(t.flash>0){ctx.fillStyle=`rgba(246,220,157,${t.flash*2})`;ctx.beginPath();ctx.arc(t.x,t.y,17,0,Math.PI*2);ctx.fill();}ctx.restore();}
