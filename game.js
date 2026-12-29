@@ -97,7 +97,21 @@
     // ruts and scattered gravel give the route real depth
     ctx.save();ctx.globalAlpha=.26;roadPath();ctx.strokeStyle=selectedMap==='fjord'?'#d1ddd055':selectedMap==='hollow'?'#584b38aa':'#46503e';ctx.lineWidth=3;ctx.setLineDash([13,18]);ctx.stroke();ctx.restore();
     for(let i=0;i<42;i++){const d=(i*137)%Math.max(1,routeLength),[x,y]=positionAt(d);ctx.save();ctx.translate(x,y);ctx.rotate((i*1.7)%Math.PI);ctx.fillStyle=selectedMap==='fjord'?(i%3?'#506b6a':'#c6d1c5'):selectedMap==='hollow'?(i%3?'#65543c':'#d0b482'):(i%3?'#5f624f':'#d1ccb0');ctx.globalAlpha=.48;ctx.fillRect(-4+(i%4)*2,-1+(i%3)*1,5+(i%5),2);ctx.restore();}
-    for(const p of props){ctx.fillStyle=p.type>.5?'#38463b':'#c1c3a6';ctx.globalAlpha=.35+p.type*.25;ctx.beginPath();ctx.ellipse(p.x,p.y,p.r*1.2,p.r*.65,p.r*.13,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
+    for(const p of props){
+      if(selectedMap==='hollow'){
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate((p.type-.5)*.18);
+        ctx.fillStyle='#2f2b24aa';ctx.beginPath();ctx.ellipse(2,p.r*.8,p.r*1.35,p.r*.38,.08,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle=p.type>.72?'#75684f':'#685d48';ctx.strokeStyle='#4a4235';ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(-p.r*.68,p.r*.72);ctx.lineTo(-p.r*.68,-p.r*.58);ctx.quadraticCurveTo(-p.r*.68,-p.r*1.02,-p.r*.25,-p.r*1.08);ctx.quadraticCurveTo(p.r*.45,-p.r*1.1,p.r*.68,-p.r*.62);ctx.lineTo(p.r*.68,p.r*.72);ctx.quadraticCurveTo(0,p.r*.5,-p.r*.68,p.r*.72);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.strokeStyle='#b29a70';ctx.globalAlpha=.58;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-p.r*.42,-p.r*.42);ctx.lineTo(p.r*.38,-p.r*.42);ctx.moveTo(-p.r*.18,-p.r*.72);ctx.lineTo(p.r*.18,-p.r*.72);ctx.moveTo(0,-p.r*.48);ctx.lineTo(0,p.r*.34);ctx.stroke();ctx.restore();
+      }else{
+        ctx.fillStyle=p.type>.5?'#38463b':'#c1c3a6';ctx.globalAlpha=.35+p.type*.25;ctx.beginPath();ctx.ellipse(p.x,p.y,p.r*1.2,p.r*.65,p.r*.13,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+      }
+    }
+    if(selectedMap==='hollow'){
+      for(let i=0;i<18;i++){const x=(i*117+53)%W,y=(i*173+41)%H;if(distanceToPath(x,y)>64){ctx.save();ctx.strokeStyle='#514938aa';ctx.fillStyle='#2d2a22';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-24,y);ctx.lineTo(x+24,y);ctx.stroke();for(const dx of [-24,-12,0,12,24]){ctx.beginPath();ctx.moveTo(x+dx,y-5);ctx.lineTo(x+dx,y+8);ctx.stroke();ctx.fillStyle='#655943';ctx.beginPath();ctx.moveTo(x+dx-3,y-6);ctx.lineTo(x+dx,y-11);ctx.lineTo(x+dx+3,y-6);ctx.closePath();ctx.fill();}ctx.restore();}}
+      ctx.save();ctx.fillStyle='#3f382daa';for(let i=0;i<24;i++){const x=(i*181+97)%W,y=(i*137+73)%H;if(distanceToPath(x,y)>55){ctx.beginPath();ctx.moveTo(x-12,y+4);ctx.quadraticCurveTo(x-8,y-11,x,y-3);ctx.quadraticCurveTo(x+9,y-13,x+12,y+4);ctx.quadraticCurveTo(x,y+8,x-12,y+4);ctx.fill();}}ctx.restore();
+    }
     // Region-specific ground details stay clear of the battlefield route.
     ctx.save();for(let i=0;i<30;i++){const x=(i*331+73)%W,y=(i*227+89)%H;if(distanceToPath(x,y)>70){const w=9+(i%7)*3;if(selectedMap==='pass'){ctx.fillStyle='#dbe1d08a';ctx.beginPath();ctx.moveTo(x-w,y+2);ctx.quadraticCurveTo(x-w*.3,y-w*.28,x+w,y+1);ctx.quadraticCurveTo(x,y+w*.28,x-w,y+2);ctx.fill();ctx.fillStyle='#f1f3df55';ctx.beginPath();ctx.ellipse(x-w*.2,y-w*.12,w*.48,2.2,-.12,0,Math.PI*2);ctx.fill();}else if(selectedMap==='fjord'){ctx.strokeStyle=i%2?'#b8c5a044':'#394f4c55';ctx.lineWidth=1+(i%3);ctx.beginPath();ctx.moveTo(x-w,y);ctx.quadraticCurveTo(x,y+(i%2?3:-3),x+w,y+1);ctx.stroke();}else{ctx.fillStyle=i%2?'#51483855':'#c3a77a33';ctx.beginPath();ctx.ellipse(x,y,w,2+(i%4),i*.4,0,Math.PI*2);ctx.fill();}}}ctx.restore();
     for(const f of foliage)drawTree(f);
