@@ -64,8 +64,8 @@ const state={gold:0,level:1,xp:0,kills:0,encounter:0,hp:100,maxHp:100,paused:fal
 function load(){try{const s=JSON.parse(localStorage.getItem('frostfall-save'));if(s)Object.assign(state,s)}catch{} if(!state.enemyHp||state.enemyHp<=0)spawnEnemy();state.encounter=Math.max(1,state.kills+1)}
 function save(){try{localStorage.setItem('frostfall-save',JSON.stringify(state))}catch{}}
 function skillRank(id){return state.skills[id]||0}
-function power(){return 8+skillRank('berserker')*3+Object.values(state.gear).reduce((a,x)=>a+(x?.atk||0),0)}
-function maxhp(){return 100+((state.level-1)*12)+skillRank('ironhide')*20+Object.values(state.gear).reduce((a,x)=>a+(x?.hp||0),0)}
+function power(){return 8+((state.level-1)*.1)+skillRank('berserker')*3+Object.values(state.gear).reduce((a,x)=>a+(x?.atk||0),0)}
+function maxhp(){return 100+((state.level-1)*5)+skillRank('ironhide')*20+Object.values(state.gear).reduce((a,x)=>a+(x?.hp||0),0)}
 function xpNeed(){return 40+(state.level-1)*24}
 function current(){return monsters[state.enemy]||monsters[0]}
 function spawnEnemy(){state.enemy=(state.kills>0&&state.kills%5===0)?4:Math.min(3,Math.floor(Math.random()*Math.min(4,1+Math.floor(state.kills/2))));state.enemyHp=Math.round(monsters[state.enemy].hp*(1+(state.level-1)*.12));}
