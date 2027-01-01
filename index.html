@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#071b2a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23071b2a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38'%3E%E2%98%A0%3C/text%3E%3C/svg%3E" />
+  <title>Grand Line Tycoon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Grand Line Tycoon home">
+        <span class="brand-mark">☠</span><span><b>GRAND LINE</b><small>TYCOON · PIRATE CAPITALIST</small></span>
+      </a>
+      <div class="top-actions">
+        <div class="rank-pill"><span class="rank-dot"></span><span>CAPTAIN</span><b id="rank-name">Rookie</b></div>
+        <button class="icon-button" id="sound-btn" title="Toggle sound" aria-label="Toggle sound">♫</button>
+        <button class="icon-button" id="reset-btn" title="Reset save" aria-label="Reset save">↻</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="voyage-hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> YOUR VOYAGE BEGINS</div>
+          <h1>Make waves.<br><em>Make billions.</em></h1>
+          <p>Build your crew, conquer the seas, and become King of the Pirates.</p>
+          <div class="hero-cta-row">
+            <button id="treasure-btn" class="treasure-btn"><span class="treasure-icon">✦</span><span><b>HUNT FOR TREASURE</b><small>Tap to earn <strong id="click-value">1</strong> ฿</small></span><span class="tap-hint">CLICK!</span></button>
+            <div class="hero-note"><span>☀</span> PERFECT SAILING WEATHER</div>
+          </div>
+        </div>
+        <div class="ocean-scene" aria-hidden="true">
+          <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+          <div class="island"><div class="island-top"></div><div class="palm palm-a"><i></i></div><div class="palm palm-b"><i></i></div><span class="island-house">▰</span></div>
+          <div class="ship"><div class="sail sail-main"><span>☠</span></div><div class="sail sail-small"></div><div class="mast"></div><div class="hull"></div><div class="flag">☠</div></div>
+          <div class="wave wave-back"></div><div class="wave wave-mid"></div><div class="wave wave-front"></div>
+          <div class="scene-label">EAST BLUE <span>•</span> 00° 12′ N</div>
+        </div>
+        <div class="hero-bottom">
+          <div class="wallet"><span class="berry-icon">฿</span><div><small>TREASURE CHEST</small><strong id="cash">0 ฿</strong></div></div>
+          <div class="rate"><span class="rate-arrow">↗</span><div><small>PASSIVE INCOME</small><strong id="income">0 ฿<small>/ sec</small></strong></div></div>
+          <div class="voyage-progress"><div class="progress-label"><span id="next-goal-label">NEXT BOUNTY</span><b id="next-goal">10 ฿</b></div><div class="progress-track"><i id="goal-progress"></i></div></div>
+          <div class="bounty"><span class="bounty-stamp">WANTED</span><div><small>YOUR BOUNTY</small><strong id="bounty">฿0</strong></div></div>
+        </div>
+      </section>
+
+      <section class="section-heading">
+        <div><div class="eyebrow muted">BUILD YOUR EMPIRE</div><h2>Trade routes <span>·</span> <small>Manage your businesses</small></h2></div>
+        <div class="buy-controls" aria-label="Purchase quantity">
+          <span>BUY</span><button class="quantity active" data-qty="1">×1</button><button class="quantity" data-qty="10">×10</button><button class="quantity" data-qty="max">MAX</button>
+        </div>
+      </section>
+
+      <div class="game-layout">
+        <section class="business-list" id="business-list" aria-label="Businesses"></section>
+        <aside class="side-column">
+          <section class="panel crew-panel">
+            <div class="panel-title"><div><span class="panel-icon crew-icon">♟</span><div><h3>THE CREW</h3><p>Your people make it happen</p></div></div><span class="crew-count" id="crew-count">0 / 6</span></div>
+            <div class="crew-list" id="crew-list"></div>
+            <div class="crew-foot"><span>CREW SYNERGY</span><b id="synergy">No crew hired</b></div>
+          </section>
+          <section class="panel upgrades-panel">
+            <div class="panel-title"><div><span class="panel-icon upgrade-icon">✦</span><div><h3>CAPTAIN'S LOG</h3><p>Permanent voyage upgrades</p></div></div><span class="new-tag">UPGRADES</span></div>
+            <div id="upgrade-list" class="upgrade-list"></div>
+          </section>
+          <section class="panel objective-panel">
+            <div class="objective-head"><span>☷</span><div><h3>THE GRAND LINE</h3><p>Chart your course to greatness</p></div></div>
+            <div class="objective-progress"><span class="objective-marker">✦</span><div class="objective-line"><i id="voyage-progress"></i></div><span class="objective-marker end">♜</span></div>
+            <div class="objective-caption"><b id="voyage-destination">Reverse Mountain</b><span id="voyage-percent">0% EXPLORED</span></div>
+            <button id="prestige-btn" class="prestige-btn" disabled><span>⛵</span> SET SAIL FOR THE NEW WORLD <small>Reset for a permanent ×2 income bonus</small></button>
+          </section>
+          <div class="save-note"><span>◉</span> AUTO-SAVED LOCALLY <span id="save-status">· just now</span></div>
+        </aside>
+      </div>
+      <footer>THE SEA IS CALLING, CAPTAIN. <span>KEEP SAILING ☠</span><span class="footer-right">A fan-made idle adventure · Progress saves in this browser</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
