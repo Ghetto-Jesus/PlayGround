@@ -58,12 +58,15 @@ function formatMoney(value) {
 function money(value) { return `${formatMoney(value)} ฿`; }
 function costAt(index, level) { return BUSINESS_DATA[index].baseCost * Math.pow(1.16, level); }
 function nextCost(index) { return costAt(index, state.levels[index]); }
+function hiredManagerCount() { return state.managers.filter(Boolean).length; }
 function bizMultiplier(index) {
   let mult = state.prestige ? Math.pow(2, state.prestige) : 1;
   for (const upgrade of UPGRADE_DATA) if (upgrade.type === 'income' && state.upgrades.includes(upgrade.id)) mult *= upgrade.id === 'logpose' ? 2 : upgrade.id === 'cookbook' ? 3 : 5;
   const count = state.levels[index];
   if (count >= 25) mult *= 2;
   if (count >= 50) mult *= 2;
+  if (hiredManagerCount() > 0) mult *= 1 + hiredManagerCount() * 0.10;
+  if (hiredManagerCount() === 6) mult *= 2;
   if (state.managers[index]) mult *= 2;
   return mult;
 }
@@ -99,13 +102,19 @@ function getCostForCount(index, count) {
   return first * (Math.pow(ratio, count) - 1) / (ratio - 1);
 }
 function renderCrew() {
-  const hired = state.managers.filter(Boolean).length;
+  const hired = hiredManagerCount();
+  const globalBoost = 10 * hired;
   $('#crew-count').textContent = `${hired} / 6`;
   $('#crew-list').innerHTML = BUSINESS_DATA.map((biz, i) => {
     const open = unlocked(i), hiredHere = state.managers[i], affordable = state.cash >= biz.managerCost;
-    return `<div class="crew-member ${hiredHere ? 'hired' : ''}"><span class="crew-avatar">${biz.face}</span><div class="crew-meta"><b>${biz.crew}</b><small>${hiredHere ? 'Managing route' : biz.role}</small></div>${hiredHere ? '<span class="upgrade-owned">✓</span>' : `<button class="crew-hire" data-manager="${i}" ${!open || !affordable ? 'disabled' : ''}>${open ? money(biz.managerCost) : 'LOCKED'}</button>`}</div>`;
+    const status = hiredHere ? `Active · route ×2 · global +${globalBoost}%` : biz.role;
+    return `<div class="crew-member ${hiredHere ? 'hired' : ''}"><span class="crew-avatar">${biz.face}</span><div class="crew-meta"><b>${biz.crew}</b><small>${status}</small></div>${hiredHere ? '<span class="upgrade-owned">✓</span>' : `<button class="crew-hire" data-manager="${i}" ${!open || !affordable ? 'disabled' : ''}>${open ? money(biz.managerCost) : 'LOCKED'}</button>`}</div>`;
   }).join('');
-  $('#synergy').textContent = hired === 0 ? 'Hire a manager to double a route' : hired === 6 ? 'Full crew · all routes ×2' : `${hired} route${hired > 1 ? 's' : ''} boosted ×2`;
+  $('#synergy').textContent = hired === 0
+    ? 'Hire a manager for +10% global income'
+    : hired === 6
+      ? `Full crew · global +60% · all routes ×2`
+      : `${hired} manager${hired > 1 ? 's' : ''} · global +${globalBoost}% · routes ×2`;
 }
 function renderUpgrades() {
   $('#upgrade-list').innerHTML = UPGRADE_DATA.map(up => {
@@ -163,7 +172,8 @@ function hireManager(index) {
   const biz = BUSINESS_DATA[index];
   if (state.managers[index] || !unlocked(index) || state.cash < biz.managerCost) return;
   state.cash -= biz.managerCost; state.managers[index] = true; save(); renderAll();
-  showToast(`${biz.crew} joined the crew! ${biz.name} now earns 2×.`);
+  const newCount = hiredManagerCount();
+  showToast(`${biz.crew} joined the crew! Route ×2 · global income +${newCount * 10}%`);
 }
 function buyUpgrade(id) {
   const up = UPGRADE_DATA.find(x => x.id === id);
