@@ -104,10 +104,41 @@ ctx.fillStyle='#3f4842';ctx.beginPath();ctx.moveTo(-19,-116);ctx.quadraticCurveT
 ctx.fillStyle='#8e7157';ctx.beginPath();ctx.moveTo(-20,-68);ctx.lineTo(-31,-53);ctx.lineTo(-24,-46);ctx.lineTo(-12,-58);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(18,-68);ctx.lineTo(29,-55);ctx.lineTo(24,-45);ctx.lineTo(11,-58);ctx.closePath();ctx.fill();ctx.fillStyle='#30342f';ctx.fillRect(-32,-55,9,16);ctx.fillRect(21,-55,9,16);
 // shield on idle side
 ctx.fillStyle='#4d3528';ctx.beginPath();ctx.arc(-31,-45,20,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#5d5140';ctx.lineWidth=3;ctx.beginPath();ctx.arc(-31,-45,17,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#292b27';ctx.beginPath();ctx.arc(-31,-45,7,0,Math.PI*2);ctx.fill();ctx.fillStyle='#77705a';ctx.beginPath();ctx.moveTo(-31,-62);ctx.lineTo(-27,-45);ctx.lineTo(-31,-29);ctx.lineTo(-35,-45);ctx.closePath();ctx.fill();
-// weapon grip and equipped weapon
+// weapon grip and equipped weapon — shaped, forged, and clearly readable
 const weapon=state.gear.Weapon,rare=weapon&&weapon.atk>=3;
-ctx.save();ctx.translate(20,-57);if(playerAnim>.15)ctx.rotate(-.55*playerAnim);ctx.strokeStyle='#493929';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(18,-36);ctx.stroke();ctx.strokeStyle='#9a8060';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(4,-8);ctx.lineTo(16,-32);ctx.stroke();
-ctx.translate(18,-36);ctx.rotate(-.62);if(!weapon||/Axe|Hatchet|Cleaver/.test(weapon.name)){ctx.fillStyle=rare?'#a4b6ad':'#89928a';ctx.strokeStyle=rare?'#d1b16a':'#4b554f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-3,-8);ctx.quadraticCurveTo(-4,-25,-20,-30);ctx.quadraticCurveTo(-28,-25,-25,-13);ctx.quadraticCurveTo(-20,-3,-3,-8);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle='#dce2da';ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(-22,-27);ctx.quadraticCurveTo(-20,-16,-7,-9);ctx.stroke();ctx.globalAlpha=1}else{ctx.fillStyle=rare?'#b7c6bf':'#b0b2a5';ctx.strokeStyle=rare?'#d1b16a':'#626a64';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-4,-5);ctx.lineTo(-1,-32);ctx.lineTo(5,-5);ctx.closePath();ctx.fill();ctx.stroke();if(rare){ctx.fillStyle='#d1b16a';ctx.fillRect(-1,-21,2,10)}}ctx.restore();ctx.restore()}
+const weaponName=weapon?.name||'';
+const cleaver=/Cleaver/.test(weaponName),hatchet=/Hatchet/.test(weaponName),axe=/Axe|Hatchet|Cleaver/.test(weaponName);
+ctx.save();ctx.translate(20,-57);if(playerAnim>.15)ctx.rotate(-.55*playerAnim);
+// dark ash haft with a real taper, leather wrap, and metal butt cap
+ctx.strokeStyle='#241913';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-1,-1);ctx.lineTo(19,-39);ctx.stroke();
+ctx.strokeStyle='#5b4631';ctx.lineWidth=5.5;ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(18,-38);ctx.stroke();
+ctx.strokeStyle='#8a7658';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(3,-7);ctx.lineTo(17,-35);ctx.stroke();
+ctx.strokeStyle='#302719';ctx.lineWidth=2;for(let i=0;i<5;i++){let t=(i+1)/6,a=1-t,b=t;let hx=-1*a+19*b,hy=-1*a-39*b;ctx.beginPath();ctx.moveTo(hx-4,hy-3);ctx.lineTo(hx+4,hy+3);ctx.stroke()}
+ctx.fillStyle='#262a27';ctx.beginPath();ctx.moveTo(-4,-2);ctx.quadraticCurveTo(-1,-8,4,-4);ctx.lineTo(6,1);ctx.quadraticCurveTo(1,4,-4,-2);ctx.fill();
+ctx.translate(18,-36);ctx.rotate(-.62);
+if(!weapon||axe){
+  // forged axe head: socket, tapering cheek, cutting bevel and edge
+  ctx.fillStyle='#343a36';ctx.strokeStyle=rare?'#c8a45d':'#69716b';ctx.lineWidth=1.8;
+  ctx.beginPath();ctx.moveTo(1,-12);ctx.lineTo(-4,-27);ctx.lineTo(-15,-31);ctx.quadraticCurveTo(-21,-22,-20,-12);ctx.lineTo(-3,-4);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle=rare?'#b8c8c1':'#9da69f';ctx.strokeStyle=rare?'#ddbd76':'#4d5751';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(-3,-10);ctx.quadraticCurveTo(-7,-27,-24,-33);ctx.quadraticCurveTo(-31,-27,-29,-15);ctx.quadraticCurveTo(-27,-5,-12,-3);ctx.quadraticCurveTo(-7,-4,-3,-10);ctx.closePath();ctx.fill();ctx.stroke();
+  // cutting edge and hammered/serrated face
+  ctx.strokeStyle=rare?'#edf0df':'#cbd1c8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-27,-31);ctx.quadraticCurveTo(-25,-17,-13,-5);ctx.stroke();
+  ctx.strokeStyle='#5e6861';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(-21,-27);ctx.lineTo(-10,-10);ctx.moveTo(-16,-29);ctx.lineTo(-7,-14);ctx.stroke();
+  if(cleaver){ctx.fillStyle=rare?'#bdc9c3':'#9aa49e';ctx.beginPath();ctx.moveTo(-14,-31);ctx.lineTo(-34,-28);ctx.quadraticCurveTo(-38,-20,-30,-8);ctx.lineTo(-11,-6);ctx.closePath();ctx.fill();ctx.stroke();}
+  ctx.fillStyle='#303632';ctx.beginPath();ctx.arc(-7,-13,2.1,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#b9a56c';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(-7,-13,1,0,Math.PI*2);ctx.stroke();
+  if(hatchet){ctx.strokeStyle='#aab2aa';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-26,-25);ctx.quadraticCurveTo(-19,-21,-15,-12);ctx.stroke()}
+}else{
+  // broad Norse-style blade with fuller, guard, and tempered edge
+  ctx.fillStyle=rare?'#cbd8d1':'#adb4aa';ctx.strokeStyle=rare?'#d6b76f':'#59635d';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(-4,-7);ctx.quadraticCurveTo(-2,-20,-1,-39);ctx.quadraticCurveTo(1,-48,5,-39);ctx.quadraticCurveTo(8,-20,5,-7);ctx.quadraticCurveTo(1,-2,-4,-7);ctx.closePath();ctx.fill();ctx.stroke();
+  // darker blade core and bright cutting edges
+  ctx.strokeStyle=rare?'#7da095':'#747d77';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(1,-39);ctx.lineTo(1,-9);ctx.stroke();
+  ctx.strokeStyle=rare?'#eff1de':'#d9ddd3';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(4,-38);ctx.quadraticCurveTo(6,-22,4,-9);ctx.moveTo(-1,-38);ctx.lineTo(-3,-9);ctx.stroke();
+  ctx.fillStyle=rare?'#d1ad62':'#716747';ctx.beginPath();ctx.moveTo(-8,-9);ctx.lineTo(9,-9);ctx.lineTo(7,-4);ctx.lineTo(-6,-4);ctx.closePath();ctx.fill();ctx.strokeStyle='#282e29';ctx.stroke();
+  if(rare){ctx.strokeStyle='#d8b66d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-1,-32);ctx.lineTo(1,-24);ctx.lineTo(-1,-16);ctx.stroke();ctx.fillStyle='#d8b66d';ctx.beginPath();ctx.moveTo(1,-45);ctx.lineTo(5,-38);ctx.lineTo(1,-35);ctx.closePath();ctx.fill()}
+}
+ctx.restore();ctx.restore()}
 function beast(x,y,s,kind,color,flip){ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.scale(s,s);ctx.fillStyle='#10141199';ctx.beginPath();ctx.ellipse(0,2,43,9,0,0,7);ctx.fill();
 if(kind==='wolf'){// lean starving wolf
 ctx.fillStyle='#111512';ctx.beginPath();ctx.moveTo(-34,-28);ctx.lineTo(-40,-4);ctx.lineTo(-34,-3);ctx.lineTo(-26,-25);ctx.closePath();ctx.moveTo(18,-27);ctx.lineTo(31,-5);ctx.lineTo(37,-6);ctx.lineTo(28,-31);ctx.closePath();ctx.fill();ctx.fillStyle='#3b423b';ctx.beginPath();ctx.moveTo(-31,-39);ctx.quadraticCurveTo(-9,-58,19,-42);ctx.quadraticCurveTo(34,-31,24,-17);ctx.quadraticCurveTo(-2,-8,-27,-22);ctx.closePath();ctx.fill();ctx.fillStyle='#252b27';ctx.beginPath();ctx.moveTo(-25,-26);ctx.quadraticCurveTo(-7,-18,15,-31);ctx.quadraticCurveTo(0,-5,-27,-20);ctx.fill();ctx.fillStyle='#4a5047';ctx.beginPath();ctx.moveTo(11,-48);ctx.quadraticCurveTo(30,-58,40,-44);ctx.lineTo(47,-37);ctx.lineTo(40,-24);ctx.quadraticCurveTo(22,-15,8,-29);ctx.closePath();ctx.fill();ctx.fillStyle='#252a26';ctx.beginPath();ctx.moveTo(17,-52);ctx.lineTo(17,-69);ctx.lineTo(27,-53);ctx.moveTo(31,-51);ctx.lineTo(41,-64);ctx.lineTo(38,-48);ctx.fill();ctx.strokeStyle='#171a17';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-31,-38);ctx.quadraticCurveTo(-48,-49,-58,-42);ctx.quadraticCurveTo(-48,-34,-34,-31);ctx.stroke();ctx.fillStyle='#c8a56b';ctx.beginPath();ctx.moveTo(29,-43);ctx.lineTo(33,-41);ctx.lineTo(29,-38);ctx.closePath();ctx.fill();ctx.fillStyle='#6f3b32';ctx.beginPath();ctx.moveTo(40,-27);ctx.lineTo(48,-27);ctx.lineTo(43,-21);ctx.closePath();ctx.fill();ctx.strokeStyle='#7b806f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-20,-48);ctx.lineTo(-25,-61);ctx.moveTo(-8,-53);ctx.lineTo(-11,-67);ctx.moveTo(3,-52);ctx.lineTo(2,-64);ctx.stroke();
